@@ -28,10 +28,11 @@ Thumbs.db
 htmlcov/
 
 # Datasets, Model Weights & Heavy Outputs (do not commit!)
-data/
-outputs/
-outputs_ppe/
-runs/
+# Dùng dấu / ở đầu để chỉ bỏ qua thư mục ở gốc repo, tuyệt đối không chặn src/ovd_distill/data/
+/data/
+/outputs/
+/outputs_ppe/
+/runs/
 *.pt
 *.pth
 *.onnx
@@ -42,8 +43,8 @@ runs/
 *.tar.gz
 
 # Internal design / planning docs & temporary reference repo (local only)
-docs_local/
-architecture.md
-implementation_phases.md
-ovd_distill_project.zip
-repo_tmp/
+/docs_local/
+/architecture.md
+/implementation_phases.md
+/ovd_distill_project.zip
+/repo_tmp/
