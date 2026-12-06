@@ -1,0 +1,49 @@
+# Byte-compiled / Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+
+# Testing & Linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Datasets, Model Weights & Heavy Outputs (do not commit!)
+data/
+outputs/
+outputs_ppe/
+runs/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.bin
+*.zip
+*.tar.gz
+
+# Internal design / planning docs & temporary reference repo (local only)
+docs_local/
+architecture.md
+implementation_phases.md
+ovd_distill_project.zip
+repo_tmp/

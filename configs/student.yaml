@@ -1,0 +1,43 @@
+# Cấu hình Teacher (Cấp 1), Student (Cấp 2) & Knowledge Distillation (Cấp 3) trên T4 16GB
+device: "auto"             # auto | cuda | cpu
+seed: 42
+output_dir: "outputs"
+
+teacher:
+  # Grounding DINO: load FP32 + chạy inference autocast FP16 trên T4
+  dino_model_id: "IDEA-Research/grounding-dino-base"
+  dino_dtype: "float16"
+  # Cấp 1: Nâng SAM2 lên hiera-large (chạy tuần tự rất dư trên 16GB VRAM T4)
+  sam2_model_id: "facebook/sam2.1-hiera-large"
+  sam2_dtype: "float16"
+  sam2_box_chunk_size: 16
+  chunk_save_size: 50
+
+student:
+  # Cấp 2: Nâng lên YOLO11m-seg (~22.4M params, vẫn nhẹ hơn Teacher ~12x, chạy ~30-40 FPS trên T4)
+  model: "yolo11m-seg.pt"
+  task: "segment"
+  epochs: 30               # Đủ hội tụ với cos_lr và hoàn thành cả E0, E2, E3 (~7h) an toàn dưới ngưỡng Kaggle Commit
+  imgsz: 640
+  batch: 16                # Tận dụng tốt Tensor Core T4; tự động hạ 16 -> 8 -> 4 -> 2 -> 1 nếu gặp OOM
+  workers: 4
+  amp: true
+  patience: 8
+  lr0: 0.01
+  cache: false
+  export_formats:
+    - "onnx"
+  train_kwargs:
+    cos_lr: true
+    copy_paste: 0.15
+    mosaic: 1.0
+    close_mosaic: 8
+
+kd:
+  # Cấp 3: Feature-level KD (DINOv2-small) + Batch Confidence Weighting + WBF Self-Training
+  enabled: true
+  teacher_backbone: "facebook/dinov2-small"
+  kd_weight: 0.25
+  use_wbf_self_train: true
+  wbf_iou_thr: 0.55
+  student_conf_thr: 0.45

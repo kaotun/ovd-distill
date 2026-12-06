@@ -1,0 +1,26 @@
+# Cấu hình Lọc Pseudo-Label & Chuyển đổi Polygon
+# Chú ý: Các ngưỡng này áp dụng trong Phase 2 & Phase 5 (Confidence-Aware Supervision)
+
+# Ngưỡng cho Teacher inference thô (Phase 1 - giữ hơi thoáng để lọc lại ở Phase 2/5 mà không cần chạy lại Teacher)
+raw_dino_box_threshold: 0.25
+raw_dino_text_threshold: 0.25
+
+# Ngưỡng lọc cho Baseline E0
+min_dino_score: 0.35
+min_sam2_iou_score: 0.70
+
+# Ngưỡng lọc khắt khe cho Confidence-Aware Supervision E1
+strict_min_dino_score: 0.45
+strict_min_sam2_iou_score: 0.80
+
+# Kiểm tra hình học
+min_box_area: 100.0        # pixel^2
+min_mask_area: 100         # số pixel mask hợp lệ tối thiểu
+max_boxes_per_image: 30    # giới hạn box đưa vào SAM2 mỗi ảnh để tránh OOM trên T4
+
+# Khử trùng lặp (Class-aware NMS)
+nms_iou_threshold: 0.60
+
+# Chuyển đổi Mask -> YOLO Polygon
+polygon_epsilon_ratio: 0.002
+polygon_min_area: 100

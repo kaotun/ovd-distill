@@ -1,0 +1,31 @@
+# Preset Domain Lạ Ngoài COCO: Bảo hộ lao động công trường (Construction PPE — Helmet & Safety Vest)
+# Lưu ý: Cả 2 lớp này đều KHÔNG tồn tại trong 80 lớp của MS-COCO (YOLO pretrained gốc đạt 0.0% mAP).
+prompt_version: "ppe-v1.0"
+
+canonical_classes:
+  - "helmet"
+  - "safety_vest"
+
+# Dùng từ đơn/cụm từ tách biệt không trùng token; 'helmet' là 1 token BERT giúp Grounding DINO cho điểm tự tin cao hơn 'hard hat'
+prompts:
+  - "helmet"
+  - "safety vest"
+
+synonym_map:
+  helmet: "helmet"
+  hard hat: "helmet"
+  hardhat: "helmet"
+  hard-hat: "helmet"
+  safety helmet: "helmet"
+  construction helmet: "helmet"
+  protective helmet: "helmet"
+  hard: "helmet"
+  hat: "helmet"
+  safety_vest: "safety_vest"
+  safety vest: "safety_vest"
+  safety-vest: "safety_vest"
+  reflective vest: "safety_vest"
+  high visibility vest: "safety_vest"
+  hi-vis vest: "safety_vest"
+  vest: "safety_vest"
+  safety: "safety_vest"

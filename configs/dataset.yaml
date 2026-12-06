@@ -1,0 +1,25 @@
+# Cấu hình Dataset & Chia tập (Cấp 1: Train trên train2017 -> Test chuẩn trên val2017)
+dataset_name: "ovcoco17_t4_upgraded"
+raw_images_dir: "data/raw/images"
+# Tùy chọn: tách riêng thư mục Test (vd val2017) để không lẫn với tập Train (vd train2017)
+test_images_dir: null
+# Đường dẫn file COCO ground truth JSON (chỉ dùng đánh giá trên tập test)
+ground_truth_json: null
+
+# Thư mục lưu dữ liệu trung gian và đã xử lý
+teacher_cache_dir: "data/teacher_cache"
+processed_dir: "data/processed"
+reports_dir: "data/reports"
+
+# Giới hạn số ảnh Train từ train2017 trên T4 (12000 ảnh ~1.5-2h trên T4; đặt 5000 nếu muốn chạy nhanh)
+max_images: 12000
+max_test_images: 5000
+
+# Giảm nhiễu âm tính giả (False Negative): giữ tối đa 15% ảnh rỗng nhãn so với ảnh có nhãn trong tập train
+max_empty_train_ratio: 0.15
+
+# Tỷ lệ chia tập (khi không có test_images_dir riêng sẽ chia 70/15/15; khi có test_images_dir sẽ chia 85/15 cho train/val)
+train_ratio: 0.70
+val_ratio: 0.15
+test_ratio: 0.15
+seed: 42
