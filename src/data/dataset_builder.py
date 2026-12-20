@@ -15,11 +15,11 @@ import cv2
 import numpy as np
 import yaml
 
-from ovd_distill.config import PipelineConfig, SupervisionMode
-from ovd_distill.data.annotator import collect_images
-from ovd_distill.data.coco_exporter import COCOExporter
-from ovd_distill.data.converter import polygons_to_yolo_lines, rle_to_mask
-from ovd_distill.data.pseudo_label_filter import FilteredInstance, PseudoLabelFilter
+from src.config import PipelineConfig, SupervisionMode
+from src.data.annotator import collect_images
+from src.data.coco_exporter import COCOExporter
+from src.data.converter import polygons_to_yolo_lines, rle_to_mask
+from src.data.pseudo_label_filter import FilteredInstance, PseudoLabelFilter
 
 logger = logging.getLogger(__name__)
 
@@ -145,7 +145,7 @@ def _precompute_student_wbf_predictions(
     Lưu ý: Ultralytics có thể gom toàn bộ danh sách `source` vào cùng một batch warmup/inference,
     nên kích thước lát cắt `sources` phải bị giới hạn trực tiếp bởi `cur_batch` (<= 8) thay vì 256.
     """
-    from ovd_distill.utils.device import free_vram
+    from src.utils.device import free_vram
 
     preds: dict[str, tuple[list[list[float]], list[float], list[int], tuple[int, int], list[Any] | None]] = {}
     cur_batch = max(1, batch_size)
@@ -198,8 +198,8 @@ def _augment_train_with_student_wbf(
     min_area: int = 100,
 ) -> list[FilteredInstance]:
     """Hợp nhất dự đoán Teacher và Student vòng 1 bằng WBF để bù các đối tượng Teacher bỏ sót."""
-    from ovd_distill.data.pseudo_label_filter import compute_box_iou
-    from ovd_distill.distillation.wbf import weighted_boxes_fusion
+    from src.data.pseudo_label_filter import compute_box_iou
+    from src.distillation.wbf import weighted_boxes_fusion
 
     if precomputed_pred is not None:
         s_boxes, s_scores, s_cids, orig_shape, masks_xy = precomputed_pred
@@ -329,7 +329,7 @@ def build_student_dataset(
         and Path(student_round1_ckpt).exists()
     ):
         from ultralytics import YOLO
-        from ovd_distill.utils.device import free_vram
+        from src.utils.device import free_vram
 
         free_vram()
         logger.info("Đang nạp Student vòng 1 (%s) cho WBF Self-Training theo batch...", student_round1_ckpt)

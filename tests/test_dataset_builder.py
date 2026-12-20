@@ -7,10 +7,10 @@ import cv2
 import numpy as np
 import yaml
 
-from ovd_distill.config import DatasetConfig, FilterConfig, PipelineConfig, PromptConfig, SupervisionMode
-from ovd_distill.data.converter import mask_to_rle
-from ovd_distill.data.dataset_builder import build_student_dataset, split_images_no_leakage
-from ovd_distill.distillation.confidence_supervision import ConfidenceSupervisionRunner
+from src.config import DatasetConfig, FilterConfig, PipelineConfig, PromptConfig, SupervisionMode
+from src.data.converter import mask_to_rle
+from src.data.dataset_builder import build_student_dataset, split_images_no_leakage
+from src.distillation.confidence_supervision import ConfidenceSupervisionRunner
 
 
 def test_split_images_no_leakage_by_group() -> None:
@@ -173,7 +173,7 @@ def test_ablation_skips_existing_checkpoints(tmp_path: Path) -> None:
 def test_precompute_student_wbf_predictions_batch(tmp_path: Path) -> None:
     from types import SimpleNamespace
 
-    from ovd_distill.data.dataset_builder import _augment_train_with_student_wbf, _precompute_student_wbf_predictions
+    from src.data.dataset_builder import _augment_train_with_student_wbf, _precompute_student_wbf_predictions
 
     class _FakeTensor:
         def __init__(self, arr: np.ndarray) -> None:

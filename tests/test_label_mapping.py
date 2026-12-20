@@ -2,8 +2,8 @@
 
 import pytest
 
-from ovd_distill.config import PromptConfig
-from ovd_distill.data.label_mapper import LabelMapper
+from src.config import PromptConfig
+from src.data.label_mapper import LabelMapper
 
 
 def test_synonym_and_canonical_mapping() -> None:

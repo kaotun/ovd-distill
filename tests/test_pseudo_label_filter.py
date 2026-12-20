@@ -4,8 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from ovd_distill.config import FilterConfig, PromptConfig
-from ovd_distill.data.pseudo_label_filter import PseudoLabelFilter
+from src.config import FilterConfig, PromptConfig
+from src.data.pseudo_label_filter import PseudoLabelFilter
 
 
 def _rect_mask(h: int, w: int, x1: int, y1: int, x2: int, y2: int) -> np.ndarray:

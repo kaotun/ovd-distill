@@ -6,9 +6,9 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from ovd_distill.config import StudentConfig, TaskType
-from ovd_distill.students.base import BaseStudent
-from ovd_distill.utils.device import free_vram
+from src.config import StudentConfig, TaskType
+from src.students.base import BaseStudent
+from src.utils.device import free_vram
 
 logger = logging.getLogger(__name__)
 
@@ -52,7 +52,7 @@ class YOLOStudent(BaseStudent):
 
         trainer_cls = None
         if use_kd and kd_config is not None and getattr(kd_config, "enabled", False):
-            from ovd_distill.distillation.kd_trainer import build_kd_segmentation_trainer_class
+            from src.distillation.kd_trainer import build_kd_segmentation_trainer_class
 
             trainer_cls = build_kd_segmentation_trainer_class(
                 kd_config=kd_config,

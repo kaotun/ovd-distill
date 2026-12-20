@@ -12,9 +12,9 @@ from typing import Any
 import cv2
 import yaml
 
-from ovd_distill.config import PromptConfig
-from ovd_distill.data.label_mapper import LabelMapper
-from ovd_distill.evaluation.coco_metrics import evaluate_coco_predictions
+from src.config import PromptConfig
+from src.data.label_mapper import LabelMapper
+from src.evaluation.coco_metrics import evaluate_coco_predictions
 
 logger = logging.getLogger(__name__)
 
@@ -254,7 +254,7 @@ def evaluate_zero_shot_coco_yolo_baseline(
 ) -> dict[str, Any]:
     """Chấm điểm YOLO gốc pretrained COCO-80 trực tiếp trên domain mới (chứng minh 0% mAP khi ngoài từ điển COCO)."""
     from ultralytics import YOLO
-    from ovd_distill.utils.device import free_vram
+    from src.utils.device import free_vram
 
     yolo = YOLO(str(model_weights))
     mapper = LabelMapper(prompt_config)

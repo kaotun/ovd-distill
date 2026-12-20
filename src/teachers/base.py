@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-from ovd_distill.utils.device import free_vram
+from src.utils.device import free_vram
 
 
 @dataclass

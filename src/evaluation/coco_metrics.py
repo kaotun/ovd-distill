@@ -128,7 +128,7 @@ def collect_yolo_coco_predictions(
 ) -> list[dict[str, Any]]:
     """Chạy YOLO Student (.pt, .engine hoặc .onnx) trên tập test và thu thập dự đoán chuẩn COCO."""
     from ultralytics import YOLO
-    from ovd_distill.utils.device import free_vram
+    from src.utils.device import free_vram
 
     ckpt = Path(checkpoint_path)
     is_exported = ckpt.suffix.lower() in {".onnx", ".engine"}

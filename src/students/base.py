@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Any
 
-from ovd_distill.config import StudentConfig
+from src.config import StudentConfig
 
 
 class BaseStudent(ABC):

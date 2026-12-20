@@ -12,7 +12,7 @@ from typing import Any, Callable
 import numpy as np
 from PIL import Image
 
-from ovd_distill.utils.device import free_vram
+from src.utils.device import free_vram
 
 
 @dataclass
@@ -132,8 +132,8 @@ def profile_teacher_pipeline(
     mask_map50_95: float | None = None,
 ) -> ModelProfile:
     """Đo tổng thời gian & Peak VRAM tuần tự của Grounding DINO + SAM2."""
-    from ovd_distill.teachers.grounding_dino import GroundingDINOTeacher
-    from ovd_distill.teachers.sam2 import SAM2Teacher
+    from src.teachers.grounding_dino import GroundingDINOTeacher
+    from src.teachers.sam2 import SAM2Teacher
 
     with Image.open(sample_image) as im:
         rgb = im.convert("RGB")

@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from ovd_distill.distillation.wbf import weighted_boxes_fusion
+from src.distillation.wbf import weighted_boxes_fusion
 
 
 def test_wbf_fuses_overlapping_boxes_and_keeps_distinct() -> None:

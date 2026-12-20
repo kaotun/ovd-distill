@@ -7,7 +7,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from ovd_distill.config import KDConfig
+from src.config import KDConfig
 
 logger = logging.getLogger(__name__)
 

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from ovd_distill.config import DatasetConfig, PipelineConfig, SupervisionMode, TaskType
+from src.config import DatasetConfig, PipelineConfig, SupervisionMode, TaskType
 
 
 def test_load_default_configs_from_yaml() -> None:

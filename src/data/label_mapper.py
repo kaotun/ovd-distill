@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 
-from ovd_distill.config import PromptConfig
+from src.config import PromptConfig
 
 
 @dataclass(frozen=True)

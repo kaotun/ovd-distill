@@ -28,7 +28,7 @@ Thumbs.db
 htmlcov/
 
 # Datasets, Model Weights & Heavy Outputs (do not commit!)
-# Dùng dấu / ở đầu để chỉ bỏ qua thư mục ở gốc repo, tuyệt đối không chặn src/ovd_distill/data/
+# Dùng dấu / ở đầu để chỉ bỏ qua thư mục ở gốc repo, tuyệt đối không chặn src/data/
 /data/
 /outputs/
 /outputs_ppe/

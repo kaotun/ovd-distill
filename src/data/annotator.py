@@ -11,10 +11,10 @@ import numpy as np
 from PIL import Image
 from tqdm import tqdm
 
-from ovd_distill.config import PipelineConfig
-from ovd_distill.data.converter import mask_to_rle
-from ovd_distill.teachers.grounding_dino import GroundingDINOTeacher
-from ovd_distill.teachers.sam2 import SAM2Teacher
+from src.config import PipelineConfig
+from src.data.converter import mask_to_rle
+from src.teachers.grounding_dino import GroundingDINOTeacher
+from src.teachers.sam2 import SAM2Teacher
 
 logger = logging.getLogger(__name__)
 

@@ -68,7 +68,7 @@ flowchart LR
 ```text
 ├── configs/                  # dataset.yaml, prompts.yaml, filter.yaml, student.yaml & presets/
 ├── notebooks/                # 00_env -> 01_teacher -> 02_train -> 03_eval_trt -> 04_ppe_domain
-├── src/ovd_distill/          # Modular package: teachers, data, distillation (KD/WBF), students, evaluation
+├── src/                      # Modular package: teachers, data, distillation (KD/WBF), students, evaluation
 └── tests/                    # 23 unit tests (pytest)
 ```
 

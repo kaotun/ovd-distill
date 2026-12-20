@@ -11,11 +11,11 @@ import cv2
 import numpy as np
 import yaml
 
-from ovd_distill.config import PromptConfig, StudentConfig
-from ovd_distill.data.label_mapper import LabelMapper
-from ovd_distill.evaluation.coco_metrics import save_per_class_metrics_csv
-from ovd_distill.evaluation.domain_gt import build_aligned_domain_gt_for_test
-from ovd_distill.students.yolo import YOLOStudent
+from src.config import PromptConfig, StudentConfig
+from src.data.label_mapper import LabelMapper
+from src.evaluation.coco_metrics import save_per_class_metrics_csv
+from src.evaluation.domain_gt import build_aligned_domain_gt_for_test
+from src.students.yolo import YOLOStudent
 
 
 def _load_ppe_prompt_config() -> PromptConfig:

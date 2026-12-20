@@ -11,9 +11,9 @@ from typing import Any
 
 import numpy as np
 
-from ovd_distill.config import FilterConfig, PromptConfig
-from ovd_distill.data.converter import extract_mask_polygons
-from ovd_distill.data.label_mapper import LabelMapper
+from src.config import FilterConfig, PromptConfig
+from src.data.converter import extract_mask_polygons
+from src.data.label_mapper import LabelMapper
 
 
 @dataclass

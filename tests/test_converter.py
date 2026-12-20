@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from ovd_distill.data.converter import (
+from src.data.converter import (
     boxes_xyxy_to_yolo_lines,
     extract_mask_polygons,
     mask_to_rle,

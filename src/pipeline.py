@@ -7,19 +7,19 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from ovd_distill.config import PipelineConfig, SupervisionMode
-from ovd_distill.data.annotator import SequentialTeacherAnnotator
-from ovd_distill.data.dataset_builder import build_student_dataset
-from ovd_distill.distillation.confidence_supervision import ConfidenceSupervisionRunner
-from ovd_distill.evaluation.coco_metrics import (
+from src.config import PipelineConfig, SupervisionMode
+from src.data.annotator import SequentialTeacherAnnotator
+from src.data.dataset_builder import build_student_dataset
+from src.distillation.confidence_supervision import ConfidenceSupervisionRunner
+from src.evaluation.coco_metrics import (
     build_aligned_coco_gt_for_test,
     collect_yolo_coco_predictions,
     evaluate_coco_predictions,
     evaluate_per_class_coco,
 )
-from ovd_distill.students.yolo import YOLOStudent
-from ovd_distill.utils.device import resolve_device
-from ovd_distill.utils.reproducibility import get_environment_info, set_seed
+from src.students.yolo import YOLOStudent
+from src.utils.device import resolve_device
+from src.utils.reproducibility import get_environment_info, set_seed
 
 logger = logging.getLogger(__name__)
 

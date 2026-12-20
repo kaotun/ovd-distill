@@ -7,10 +7,10 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from ovd_distill.config import PipelineConfig, SupervisionMode
-from ovd_distill.data.dataset_builder import build_student_dataset
-from ovd_distill.students.yolo import YOLOStudent
-from ovd_distill.utils.device import free_vram
+from src.config import PipelineConfig, SupervisionMode
+from src.data.dataset_builder import build_student_dataset
+from src.students.yolo import YOLOStudent
+from src.utils.device import free_vram
 
 logger = logging.getLogger(__name__)
 

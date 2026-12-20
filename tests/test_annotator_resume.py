@@ -7,9 +7,9 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from ovd_distill.config import DatasetConfig, FilterConfig, PipelineConfig, PromptConfig
-from ovd_distill.data.annotator import SequentialTeacherAnnotator
-from ovd_distill.teachers.base import DetectionPrediction, MaskPrediction
+from src.config import DatasetConfig, FilterConfig, PipelineConfig, PromptConfig
+from src.data.annotator import SequentialTeacherAnnotator
+from src.teachers.base import DetectionPrediction, MaskPrediction
 
 
 class _FakeDINO:
@@ -88,8 +88,8 @@ def test_sequential_teacher_and_manifest_resume(tmp_path: Path) -> None:
     )
 
     with (
-        patch("ovd_distill.data.annotator.GroundingDINOTeacher", _FakeDINO),
-        patch("ovd_distill.data.annotator.SAM2Teacher", _FakeSAM2),
+        patch("src.data.annotator.GroundingDINOTeacher", _FakeDINO),
+        patch("src.data.annotator.SAM2Teacher", _FakeSAM2),
     ):
         annotator = SequentialTeacherAnnotator(cfg)
         annotator.run_all(device="cpu")

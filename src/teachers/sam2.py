@@ -8,8 +8,8 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-from ovd_distill.teachers.base import BaseTeacher, MaskPrediction
-from ovd_distill.utils.device import safe_dtype
+from src.teachers.base import BaseTeacher, MaskPrediction
+from src.utils.device import safe_dtype
 
 logger = logging.getLogger(__name__)
 

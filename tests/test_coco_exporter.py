@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 
-from ovd_distill.data.coco_exporter import COCOExporter
-from ovd_distill.evaluation.coco_metrics import build_aligned_coco_gt_for_test
+from src.data.coco_exporter import COCOExporter
+from src.evaluation.coco_metrics import build_aligned_coco_gt_for_test
 
 
 def test_coco_exporter_writes_valid_schema(tmp_path: Path) -> None:

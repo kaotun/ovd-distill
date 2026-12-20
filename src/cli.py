@@ -7,11 +7,11 @@ import json
 import logging
 from pathlib import Path
 
-from ovd_distill.config import PipelineConfig, SupervisionMode
-from ovd_distill.pipeline import DistillationPipeline
-from ovd_distill.utils.device import inspect_gpu
-from ovd_distill.utils.logging import setup_logging
-from ovd_distill.utils.reproducibility import get_environment_info
+from src.config import PipelineConfig, SupervisionMode
+from src.pipeline import DistillationPipeline
+from src.utils.device import inspect_gpu
+from src.utils.logging import setup_logging
+from src.utils.reproducibility import get_environment_info
 
 
 def build_parser() -> argparse.ArgumentParser:

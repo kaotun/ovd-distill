@@ -26,7 +26,7 @@ def render_comparison_grid(
     import matplotlib.pyplot as plt
     from ultralytics import YOLO
 
-    from ovd_distill.data.converter import rle_to_mask
+    from src.data.converter import rle_to_mask
 
     yolo = YOLO(str(student_checkpoint))
     sam2_dir = Path(teacher_cache_dir) / "sam2"
